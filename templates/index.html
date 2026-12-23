@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing URL Detection System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">PhishGuard</div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}" class="active">Home</a>
+            <a href="{{ url_for('history') }}">History</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="hero">
+            <div class="hero-icon">🔐</div>
+
+            <h1>Phishing URL Detection System</h1>
+
+            <p>
+                Analyze website URLs and identify suspicious characteristics
+                using rule-based detection.
+            </p>
+        </div>
+
+        <section class="analyzer-card">
+
+            <h2>Analyze a Website URL</h2>
+
+            <p>Enter the URL you want to examine below.</p>
+
+            <form method="POST">
+
+                <input
+                    type="text"
+                    name="url"
+                    placeholder="https://example.com"
+                    value="{{ url }}"
+                    required
+                >
+
+                <button type="submit">Analyze URL</button>
+
+            </form>
+
+        </section>
+
+        {% if result %}
+
+        <section class="result-card">
+
+            <h2>Analysis Result</h2>
+
+            <div class="score-box">
+                <span>Risk Score</span>
+                <strong>{{ result.score }}</strong>
+            </div>
+
+            {% if result.result == "Suspicious URL" %}
+                <div class="status suspicious">
+                    ⚠ Suspicious URL
+                </div>
+
+            {% elif result.result == "Invalid URL" %}
+                <div class="status invalid">
+                    ✕ Invalid URL
+                </div>
+
+            {% else %}
+                <div class="status safe">
+                    ✓ No obvious warning signs
+                </div>
+            {% endif %}
+
+            <h3>Warnings</h3>
+
+            {% if result.warnings %}
+                <ul class="warning-list">
+                    {% for warning in result.warnings %}
+                        <li>{{ warning }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No warning signs detected by the current rules.</p>
+            {% endif %}
+
+        </section>
+
+        {% endif %}
+
+        <div class="safety-note">
+            <strong>Security Notice:</strong>
+            This tool uses basic rule-based analysis.
+            No warning signs do not guarantee that a URL is safe.
+        </div>
+
+        <footer>
+            PhishGuard | Educational Cybersecurity Project
+        </footer>
+
+    </main>
+
+</body>
+</html>

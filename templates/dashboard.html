@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard - Security Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fc;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #eef2fb;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        h1 {
+            color: #23436e;
+            font-size: 36px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            min-height: 190px;
+        }
+
+        .icon {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h2 {
+            font-size: 18px;
+            font-weight: normal;
+            color: #718096;
+        }
+
+        .total-card .icon,
+        .total-card .stat-number {
+            color: #2865c7;
+        }
+
+        .suspicious-card .icon,
+        .suspicious-card .stat-number {
+            color: #cf5555;
+        }
+
+        .safe-card .icon,
+        .safe-card .stat-number {
+            color: #269675;
+        }
+
+        .other-card .icon,
+        .other-card .stat-number {
+            color: #c58b32;
+        }
+
+        .note {
+            margin-top: 25px;
+            color: #718096;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Security Dashboard</h1>
+
+    <p class="subtitle">
+        PhishGuard · URL Analysis Statistics
+    </p>
+
+    <div class="dashboard-grid">
+
+        <div class="stat-card total-card">
+            <div class="icon">🌐</div>
+            <p class="stat-number">{{ stats.total }}</p>
+            <h2>Total URLs</h2>
+        </div>
+
+        <div class="stat-card suspicious-card">
+            <div class="icon">🛡️</div>
+            <p class="stat-number">{{ stats.suspicious }}</p>
+            <h2>Suspicious URLs</h2>
+        </div>
+
+        <div class="stat-card safe-card">
+            <div class="icon">🛡️</div>
+            <p class="stat-number">{{ stats.no_warning }}</p>
+            <h2>No Obvious Warnings</h2>
+        </div>
+
+        <div class="stat-card other-card">
+            <div class="icon">❔</div>
+            <p class="stat-number">{{ stats.other }}</p>
+            <h2>Other / Invalid</h2>
+        </div>
+
+    </div>
+
+    <p class="note">
+        Note: These statistics are based on basic rule-based URL
+        analysis. No warning signs do not guarantee that a URL is safe.
+    </p>
+
+</div>
+
+</body>
+</html>
